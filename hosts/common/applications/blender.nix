@@ -19,6 +19,10 @@
     ps.pyqt6
     ps.xxhash
   ]);
+
+  LD_LIBRARY_PATH = with pkgs; lib.makeLibraryPath [
+    curl
+  ];
 in {
   home.packages = [
     blenderOverrideWithPackages
@@ -28,7 +32,7 @@ in {
     desktopEntries = {
       blender = {
         name = "blender";
-        exec = "${blenderOverrideWithPackages}/bin/blender";
+        exec = "env LD_LIBRARY_PATH=${LD_LIBRARY_PATH} ${blenderOverrideWithPackages}/bin/blender";
       };
     };
   };
