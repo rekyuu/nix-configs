@@ -21,7 +21,8 @@
   ]);
 
   LD_LIBRARY_PATH = with pkgs; lib.makeLibraryPath [
-    curl
+    curl # nix-locate "libcurl.so.4"
+    glib # nix-locate "libgthread-2.0.so.0"
   ];
 in {
   home.packages = [
@@ -32,7 +33,7 @@ in {
     desktopEntries = {
       blender = {
         name = "blender";
-        exec = "env LD_LIBRARY_PATH=${LD_LIBRARY_PATH} ${blenderOverrideWithPackages}/bin/blender";
+        exec = "env LD_LIBRARY_PATH=${LD_LIBRARY_PATH} ${blenderOverrideWithPackages}/bin/blender --gpu-backend opengl";
       };
     };
   };

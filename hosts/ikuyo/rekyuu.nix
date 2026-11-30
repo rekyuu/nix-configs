@@ -155,6 +155,7 @@
     mkvtoolnix
     (callPackage ../../pkgs/neowall {})
     nil
+    nix-index
     nix-init
     nomacs
     # (callPackage ../../pkgs/ntsc-rs {})
