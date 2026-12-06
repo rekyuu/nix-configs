@@ -1,7 +1,7 @@
 {
   config,
   ...
-}: 
+}:
 let
   inherit (config.lib.formats.rasi) mkLiteral;
 
@@ -12,7 +12,7 @@ in {
   programs.rofi = {
     enable = true;
 
-    font = "Cascadia Code 11";
+    settings.font = "Cascadia Code 11";
     theme = {
       configuration = {
         show-icons = true;

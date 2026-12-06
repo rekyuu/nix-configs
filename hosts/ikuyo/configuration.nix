@@ -33,7 +33,10 @@ in {
     };
 
     kernelModules = [ "kvm-amd" "uinput" ]; # uinput required by OpenTabletDriver
-    extraModulePackages = with pkgs.linuxPackages; [ decklink v4l2loopback ];
+    extraModulePackages = with pkgs.linuxPackages; [
+      # decklink
+      v4l2loopback
+    ];
     extraModprobeConfig = ''
       options v4l2loopback devices=1 video_nr=1 card_label="OBS Cam" exclusive_caps=1
     '';
@@ -167,7 +170,7 @@ in {
 
     cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-    decklink.enable = true;
+    # decklink.enable = true;
 
     graphics = {
       enable = true;
@@ -221,7 +224,7 @@ in {
     settings = {
       builders-use-substitutes = true;
 
-      experimental-features = "nix-command flakes";
+      experimental-features = [ "nix-command" "flakes" ];
       auto-optimise-store = true;
       download-buffer-size = 536870912; # 512 MB
 
@@ -262,6 +265,17 @@ in {
       allowUnfree = true;
       allowUnfreePredicate = _: true;
       rocmSupport = true;
+
+      permittedInsecurePackages = [
+        # CVE-2026-111497; see https://github.com/NixOS/nixpkgs/issues/590447
+        # CVE-2026-114938; see https://github.com/NixOS/nixpkgs/issues/590447
+        # "clion-2026.2.4.1"
+        "datagrip-2026.2.4"
+        # "idea-2026.2.4"
+        "pycharm-2026.2.4"
+        "rider-2026.2.4"
+        # "webstorm-2026.2.4"
+      ];
     };
   };
 
@@ -305,7 +319,7 @@ in {
       arrpc
       android-tools
       bash
-      blackmagic-desktop-video
+      # blackmagic-desktop-video
       dnsmasq
       ffmpeg-headless
       ffmpegthumbnailer
@@ -317,7 +331,6 @@ in {
       gst_all_1.gst-plugins-bad
       gst_all_1.gst-plugins-ugly
       gst_all_1.gst-libav
-      gst_all_1.gst-vaapi
       ifuse
       libheif
       libimobiledevice
@@ -462,7 +475,6 @@ in {
 
       wireplumber.enable = true;
       pulse.enable = true;
-      jack.enable = true;
       alsa = {
         enable = true;
         support32Bit = true;

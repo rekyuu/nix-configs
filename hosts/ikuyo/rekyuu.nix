@@ -12,7 +12,7 @@
 
     ../common/applications/blender.nix
     ../common/applications/btop.nix
-    ../common/applications/houdini.nix
+    # ../common/applications/houdini.nix
     ../common/applications/jellyfin-rpc.nix
     ../common/applications/kitty.nix
     ../common/applications/mpd.nix
@@ -32,6 +32,8 @@
     homeDirectory = "/home/rekyuu";
 
     pointerCursor = {
+      enable = true;
+
       gtk.enable = true;
       # x11.enable = true;
 
@@ -80,7 +82,7 @@
     # anki
     archipelago
     audacity
-    banjorecomp
+    # banjorecomp
     baobab
     bc
     bottles
@@ -92,7 +94,6 @@
     comma
     davinci-resolve-studio
     dconf
-    deadlock-mod-manager
     direnv
     discord
     dolphin-emu
@@ -125,16 +126,17 @@
     # godot-mono
     # godotPackages.export-template
     # godotPackages.export-template-mono
+    grimoire-deadlock
     halloy
     imagemagick
     iotop
     jellyfin-desktop
-    jetbrains.clion
+    # jetbrains.clion
     jetbrains.datagrip
-    jetbrains.idea
+    # jetbrains.idea
     jetbrains.pycharm
     jetbrains.rider
-    jetbrains.webstorm
+    # jetbrains.webstorm
     jq
     kdePackages.kdenlive
     kdiskmark
@@ -153,7 +155,6 @@
     nix-direnv
     mpc
     mkvtoolnix
-    (callPackage ../../pkgs/neowall {})
     nil
     nix-index
     nix-init
@@ -297,11 +298,6 @@
 
     configFile = {
       "mimeapps.list".force = true;
-
-      "neowall/config.vibe" = {
-        text = builtins.readFile ./static/neowall.vibe;
-        force = true;
-      };
     };
   };
 
