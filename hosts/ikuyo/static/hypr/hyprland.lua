@@ -384,11 +384,11 @@ hl.window_rule({
     no_focus = true,
 })
 
-hl.window_rule({
-    name = "center-floating-windows",
-    match = { float = true },
-    center = true,
-})
+-- hl.window_rule({
+--     name = "center-floating-windows",
+--     match = { float = true },
+--     center = true,
+-- })
 
 hl.window_rule({
     name = "blender",
