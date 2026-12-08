@@ -7,10 +7,11 @@
 
     mutableExtensionsDir = false;
 
-    profiles.default = {    
+    profiles.default = {
       extensions = with pkgs.vscode-extensions; [
+        tamasfe.even-better-toml
         hashicorp.hcl
-        zhuangtongfa.material-theme  
+        zhuangtongfa.material-theme
         jnoortheen.nix-ide
         timonwong.shellcheck
         hashicorp.terraform
