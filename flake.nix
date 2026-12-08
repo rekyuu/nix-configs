@@ -24,6 +24,10 @@
     aagl.url = "github:ezKEa/aagl-gtk-on-nix/release-26.11";
     aagl.inputs.nixpkgs.follows = "nixpkgs";
 
+    # Luciole
+    luciole.url = "github:noctalia-dev/luciole";
+    luciole.inputs.nixpkgs.follows = "nixpkgs";
+
     # Raspberry Pi
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
     nixos-raspberrypi.inputs.nixpkgs.follows = "nixpkgs";
@@ -63,6 +67,7 @@
     # nur,
     home-manager,
     aagl,
+    luciole,
     nixos-raspberrypi,
     nix-darwin,
     sops-nix,

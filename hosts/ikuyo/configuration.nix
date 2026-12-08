@@ -632,14 +632,17 @@ in {
     wlr.enable = true;
     xdgOpenUsePortal = true;
 
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.xdg-desktop-portal-gtk
+    ];
 
     config = {
       common = {
         default = [ "gtk" ];
 
         "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
-        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
         "org.freedesktop.impl.portal.OpenURI" = [ "gtk" ];
       };
     };

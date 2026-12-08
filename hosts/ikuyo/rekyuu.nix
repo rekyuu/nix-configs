@@ -1,8 +1,11 @@
 {
+  inputs,
   pkgs,
   ...
 }: {
   imports = [
+    inputs.luciole.homeModules.default
+
     ./applications/goxlr.nix
     ./applications/hyprland.nix
     ./applications/hyprlock.nix
@@ -222,6 +225,30 @@
     };
 
     home-manager.enable = true;
+
+    luciole = {
+      enable = true;
+
+      settings = {
+        browser = {
+          view_mode = "list";
+          remember_folder_views = true;
+          show_hidden = true;
+          always_show_tab_bar = false;
+          show_sidebar_button = false;
+          show_parent_button = false;
+          operations_button = "busy";
+          color_scheme = "dark";
+          always_show_full_path = true;
+          single_click_location_edit = true;
+          terminal_command = "kitty";
+          show_preview = false;
+          chooser_show_preview = true;
+          chooser_show_hidden = true;
+          thumbnail_policy = "all";
+        };
+      };
+    };
   };
 
   nix.gc = {

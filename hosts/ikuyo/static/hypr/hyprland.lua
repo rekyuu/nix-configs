@@ -287,7 +287,7 @@ hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("kitty"))
 hl.bind("SUPER + D", hl.dsp.exec_cmd("rofi -modi drun,run -show run -m " .. monitorC))
 hl.bind("SUPER + ESCAPE", hl.dsp.exec_cmd("rofi-power-menu.sh"))
 hl.bind("SUPER + S", hl.dsp.exec_cmd("rofi-screenshot-menu.sh"))
-hl.bind("SUPER + E", hl.dsp.exec_cmd("nautilus"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd("luciole"))
 
 hl.bind("PRINT", hl.dsp.exec_cmd("screenshot-hyprland.sh desktop"))
 hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("screenshot-hyprland.sh selection"))
@@ -488,18 +488,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "gnome-nautilus",
-
-    match = {
-        class = "^org.gnome.Nautilus$",
-    },
-
-    float = true,
-    center = true,
-    size = { 970, 590 },
-})
-
-hl.window_rule({
     name = "firefox",
 
     match = {
@@ -507,6 +495,18 @@ hl.window_rule({
     },
 
     workspace = workspaceMap[3],
+})
+
+hl.window_rule({
+    name = "luciole",
+
+    match = {
+        class = "^dev.noctalia.luciole$",
+    },
+
+    float = true,
+    center = true,
+    size = { 970, 590 },
 })
 
 hl.window_rule({
