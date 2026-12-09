@@ -152,7 +152,6 @@
     lsof
     lutris
     me3
-    nautilus
     networkmanagerapplet
     networkmanager-openvpn
     nix-direnv
@@ -300,7 +299,7 @@
         "image/png" = [ "viewnior.desktop" ];
         "image/tiff" = [ "viewnior.desktop" ];
         "image/webp" = [ "viewnior.desktop" ];
-        "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
+        "inode/directory" = [ "dev.noctalia.luciole.desktop" ];
         "text/html" = [ "firefox.desktop" ];
         "text/plain" = [ "code.desktop" ];
         "video/mp4" = [ "mpv.desktop" ];
