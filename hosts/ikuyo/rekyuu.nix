@@ -238,8 +238,8 @@
           show_parent_button = false;
           operations_button = "busy";
           color_scheme = "dark";
-          always_show_full_path = true;
-          single_click_location_edit = true;
+          always_show_full_path = false;
+          single_click_location_edit = false;
           terminal_command = "kitty";
           show_preview = false;
           chooser_show_preview = true;
