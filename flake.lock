@@ -200,11 +200,11 @@
     },
     "nixpkgs-blender53": {
       "locked": {
-        "lastModified": 1795717463,
-        "narHash": "sha256-K4mxhfwCEIEgzeNVNcjP0O9BaT6QhXuXD8U+gJPWZso=",
+        "lastModified": 1796855873,
+        "narHash": "sha256-26tKoEOQxMmyqYR1y52iVs+vsmfIyrSBPUw65xjQCx8=",
         "owner": "amarshall",
         "repo": "nixpkgs",
-        "rev": "24d278eb14978b5df550c284209d35569f9cae4a",
+        "rev": "95bfcc05032c4a7c9957f7c501aeb3b53bd550ad",
         "type": "github"
       },
       "original": {
