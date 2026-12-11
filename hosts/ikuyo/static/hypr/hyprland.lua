@@ -19,6 +19,8 @@ hl.monitor({
     mode     = "3440x1440@144",
     position = "2560x1440",
     scale    = "1.0",
+    bitdepth = 8,
+    supports_wide_color = -1,
 })
 
 hl.monitor({
