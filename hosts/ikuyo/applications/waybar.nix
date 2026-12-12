@@ -11,10 +11,11 @@
       modules-left = ["mpd"];
       modules-center = ["custom/jp-time"];
       modules-right = [
-        "cpu" 
-        "custom/cpu-temp" 
-        "custom/gpu-temp" 
+        "cpu"
+        "custom/cpu-temp"
+        "custom/gpu-temp"
         "tray"
+        "custom/notifications"
       ];
 
       mpd = {
@@ -98,6 +99,27 @@
         interval = 1;
       };
 
+      "custom/notifications" = {
+        "tooltip" = true;
+        "format" = "<span size='16pt'>{icon}</span>";
+        "format-icons" = {
+          "notification" = "󱅫";
+          "none" = "󰂜";
+          "dnd-notification" = "󰂠";
+          "dnd-none" = "󰪓";
+          "inhibited-notification" = "󰂛";
+          "inhibited-none" = "󰪑";
+          "dnd-inhibited-notification" = "󰂛";
+          "dnd-inhibited-none" = "󰪑";
+        };
+        "return-type" = "json";
+        "exec-if" = "which swaync-client";
+        "exec" = "swaync-client -swb";
+        "on-click" = "swaync-client -t -sw";
+        "on-click-right" = "swaync-client -d -sw";
+        "escape" = true;
+      };
+
       tray = {
         spacing = 10;
       };
@@ -115,6 +137,11 @@
         color: #d6d6d6;
         transition-property: background-color;
         transition-duration: .5s;
+      }
+
+      #custom-notifications {
+        font-family: "NotoSansMono Nerd Font";
+        padding-right: 8px;
       }
 
       #clock,

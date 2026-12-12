@@ -6,9 +6,10 @@ ACTIVE_MONITOR="Active monitor"
 SELECTION_MONITOR="Select monitor"
 SELECTION="Selection [SHIFT + PRTSCR]"
 SELECTION_VIDEO="Selection (Video) [CTRL + PRTSCR]"
+PICK_COLOR="Pick color"
 TIMELAPSE="Timelapse"
 
-OPTS="$ACTIVE_MONITOR;$SELECTION_MONITOR;$ACTIVE_WINDOW;$SELECTION;$SELECTION_VIDEO;$DESKTOP;$TIMELAPSE"
+OPTS="$ACTIVE_MONITOR;$SELECTION_MONITOR;$ACTIVE_WINDOW;$SELECTION;$SELECTION_VIDEO;$DESKTOP;$PICK_COLOR;$TIMELAPSE"
 
 CHOICE=$(echo "$OPTS" | rofi -dmenu -sep ';' -m DP-1)
 
@@ -54,6 +55,9 @@ case "$CHOICE" in
         elif [[ $DESKTOP_SESSION == "sway" ]]; then
             screenshot-sway.sh selection-video
         fi
+        ;;
+    "$PICK_COLOR")
+        hyprpicker -a -n
         ;;
     "$TIMELAPSE")
         if [[ $DESKTOP_SESSION == hyprland* ]]; then

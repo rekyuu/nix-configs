@@ -42,7 +42,7 @@ hl.on("hyprland.start", function ()
     -- hl.exec_cmd("xdg-portal-init.sh")
     hl.exec_cmd("waybar")
     hl.exec_cmd("waypaper --restore")
-    hl.exec_cmd("gammastep -O 4500")
+    hl.exec_cmd("hyprsunset --temperature 4500")
     hl.exec_cmd("fcitx5 -d -r")
     hl.exec_cmd("Telegram")
     hl.exec_cmd("discord.sh")
@@ -280,7 +280,7 @@ hl.config({
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind("ALT + F4", hl.dsp.window.close())
-hl.bind("ALT + SHIFT + F4", hl.dsp.window.close())
+hl.bind("ALT + SHIFT + F4", hl.dsp.exec_cmd("hyprland-kill-current-window.sh"))
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind("SUPER + SPACE", hl.dsp.window.float({ action = "toggle" }))

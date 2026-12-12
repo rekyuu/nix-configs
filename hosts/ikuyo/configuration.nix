@@ -282,6 +282,7 @@ in {
   fonts = {
     packages = with pkgs; [
       cascadia-code
+      nerd-fonts.noto
       noto-fonts
       noto-fonts-color-emoji
       noto-fonts-monochrome-emoji
@@ -433,8 +434,8 @@ in {
 
     displayManager = {
       # Add pkgs.swayfx if you're using it here. they have the same binary name for some reason
-      sessionPackages = [ pkgs.hyprland pkgs.sway ];
-      defaultSession = "sway";
+      sessionPackages = [ pkgs.hyprland ];
+      defaultSession = "hyprland";
 
       sddm = {
         enable = true;

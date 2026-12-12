@@ -13,6 +13,7 @@ in {
     grimblast
     hyprpicker
     hyprshutdown
+    hyprsunset
     slurp
     wf-recorder
     wl-clipboard

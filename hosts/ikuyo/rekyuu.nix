@@ -9,13 +9,11 @@
     ./applications/goxlr.nix
     ./applications/hyprland.nix
     ./applications/hyprlock.nix
-    ./applications/mako.nix
-    ./applications/sway.nix
+    ./applications/swaync.nix
     ./applications/waybar.nix
 
     ../common/applications/blender.nix
     ../common/applications/btop.nix
-    # ../common/applications/houdini.nix
     ../common/applications/jellyfin-rpc.nix
     ../common/applications/kitty.nix
     ../common/applications/mpd.nix

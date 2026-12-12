@@ -9,6 +9,7 @@ let
 in {
   home.packages = with pkgs; [
     autotiling
+    gammastep
     grim
     slurp
     swaybg
