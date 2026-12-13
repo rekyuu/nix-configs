@@ -15,6 +15,7 @@ in {
     hyprshutdown
     hyprsunset
     slurp
+    swaybg
     wf-recorder
     wl-clipboard
     xhost
